@@ -1564,60 +1564,32 @@
             document.getElementById('behance-link').href = behance;
         }
 
-             
-               // 10. Download Clean Standalone index.html File
+        // 10. Download Clean Standalone index.html File
+        function downloadUpdatedHTML() {
+            drawer.classList.add('-translate-x-full');
 
-function downloadUpdatedHTML() {
+            document.getElementById('edit-name').setAttribute('value', document.getElementById('edit-name').value);
+            document.getElementById('edit-role').setAttribute('value', document.getElementById('edit-role').value);
+            document.getElementById('edit-whatsapp').setAttribute('value', document.getElementById('edit-whatsapp').value);
+            document.getElementById('edit-email').setAttribute('value', document.getElementById('edit-email').value);
+            document.getElementById('edit-behance').setAttribute('value', document.getElementById('edit-behance').value);
 
-drawer.classList.add('-translate-x-full');
+            const clonedDoc = document.documentElement.cloneNode(true);
+            clonedDoc.querySelectorAll('[data-bard-client-injected="true"]').forEach(el => el.remove());
 
+            const htmlContent = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
 
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
 
-document.getElementById('edit-name').setAttribute('value', document.getElementById('edit-name').value);
-
-document.getElementById('edit-role').setAttribute('value', document.getElementById('edit-role').value);
-
-document.getElementById('edit-whatsapp').setAttribute('value', document.getElementById('edit-whatsapp').value);
-
-document.getElementById('edit-email').setAttribute('value', document.getElementById('edit-email').value);
-
-document.getElementById('edit-behance').setAttribute('value', document.getElementById('edit-behance').value);
-
-
-
-const clonedDoc = document.documentElement.cloneNode(true);
-
-clonedDoc.querySelectorAll('[data-bard-client-injected="true"]').forEach(el => el.remove());
-
-
-
-const htmlContent = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
-
-const blob = new Blob([htmlContent], { type: 'text/html' });
-
-const url = URL.createObjectURL(blob);
-
-
-
-const a = document.createElement('a');
-
-a.href = url;
-
-a.download = 'index.html';
-
-document.body.appendChild(a);
-
-a.click();
-
-document.body.removeChild(a);
-
-URL.revokeObjectURL(url);
-
-
-
-showToast('Clean index.html downloaded!');
-
-}
+            showToast('Clean index.html downloaded!');
         }
     </script>
 
