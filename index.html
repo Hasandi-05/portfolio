@@ -1534,63 +1534,7 @@
             }
         }
 
-        // 9. Quick Customizer Drawer Logic
-        const drawer = document.getElementById('customizer-drawer');
-        function toggleCustomizer() {
-            drawer.classList.toggle('-translate-x-full');
-        }
 
-        function updateLiveProfile() {
-            const name = document.getElementById('edit-name').value.trim() || 'Hasandi Nawanjana';
-            const role = document.getElementById('edit-role').value.trim() || 'Creative Graphic Designer & Social Media Manager';
-            const whatsapp = document.getElementById('edit-whatsapp').value.trim() || '+94 755403297';
-            const email = document.getElementById('edit-email').value.trim() || 'hasandinawanjana@gmail.com';
-            const behance = document.getElementById('edit-behance').value.trim() || 'https://www.behance.net/gallery/259750103/Commercial-Graphic-Design-Social-Media-Works';
-
-            const words = name.split(' ').filter(Boolean);
-            const initials = words.length > 1 ? (words[0][0] + words[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
-            document.getElementById('brand-initials').textContent = initials;
-
-            document.getElementById('nav-brand-name').textContent = name;
-            document.getElementById('footer-brand-name').textContent = name;
-            document.getElementById('hero-role-badge').textContent = role;
-            document.title = `${name} | ${role}`;
-
-            document.getElementById('display-whatsapp').textContent = whatsapp;
-            const cleanWa = whatsapp.replace(/[^0-9]/g, '');
-            document.getElementById('whatsapp-link').href = `https://wa.me/${cleanWa}`;
-
-            document.getElementById('display-email').textContent = email;
-            document.getElementById('behance-link').href = behance;
-        }
-
-        // 10. Download Clean Standalone index.html File
-        function downloadUpdatedHTML() {
-            drawer.classList.add('-translate-x-full');
-
-            document.getElementById('edit-name').setAttribute('value', document.getElementById('edit-name').value);
-            document.getElementById('edit-role').setAttribute('value', document.getElementById('edit-role').value);
-            document.getElementById('edit-whatsapp').setAttribute('value', document.getElementById('edit-whatsapp').value);
-            document.getElementById('edit-email').setAttribute('value', document.getElementById('edit-email').value);
-            document.getElementById('edit-behance').setAttribute('value', document.getElementById('edit-behance').value);
-
-            const clonedDoc = document.documentElement.cloneNode(true);
-            clonedDoc.querySelectorAll('[data-bard-client-injected="true"]').forEach(el => el.remove());
-
-            const htmlContent = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
-            const blob = new Blob([htmlContent], { type: 'text/html' });
-            const url = URL.createObjectURL(blob);
-
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'index.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            showToast('Clean index.html downloaded!');
-        }
     </script>
 
 
